@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore probability through predictions, independent coin-toss experiments, a guided explanation, and a short checkpoint. A free MathBridge learning activity.">
+  <meta name="theme-color" content="#172f50">
+  <title>Probability Discovery Lab | MathBridge</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/probability-discovery.css">
+  <script defer src="./js/app.js"></script>
+  <script defer src="./js/discovery-model.js"></script>
+  <script defer src="./js/probability-discovery.js"></script>
+</head>
+<body class="discovery-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./index.html" aria-label="MathBridge home"><span class="brand-mark" aria-hidden="true">Σ</span> MathBridge</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav class="nav-links" id="site-nav" aria-label="Main navigation">
+        <a href="./index.html">Home</a><a href="./learn.html" aria-current="true">Learn</a><a href="./math-lab.html">Math Lab</a><a href="./practice.html">Practice</a><a href="./about.html">About</a>
+      </nav>
+      <a class="nav-start" href="#predict">Start the discovery</a>
+    </div>
+  </header>
+  <main id="main">
+    <div class="container dl-breadcrumb"><a href="./learn.html">Learn</a><span aria-hidden="true">/</span><span>Guided discovery</span></div>
+    <section class="container dl-hero" aria-labelledby="discovery-title">
+      <div class="dl-hero-copy">
+        <span class="dl-eyebrow">A coin. A question. Your experiment.</span>
+        <h1 id="discovery-title">Probability<br><span class="underline-accent">Discovery Lab</span></h1>
+        <p class="dl-hero-question">Does more data always mean closer to fifty–fifty?</p>
+        <p>Make a prediction, follow a random experiment, and explain what you notice. A little uncertainty is a good place to start.</p>
+        <div class="dl-meta"><span>About 30 minutes</span><span>Introductory probability</span><span>No calculus required</span></div>
+        <div class="dl-actions"><a class="button" href="#predict">Make your predictions</a><a class="dl-text-link" href="./probability-discovery-guide.html">Teaching this activity?</a></div>
+      </div>
+      <figure class="dl-hero-art">
+        <img src="./assets/probability-discovery.svg" width="620" height="420" alt="A fair coin and one possible running proportion, fluctuating around a dashed probability line.">
+        <figcaption>One possible path. Plenty of questions.</figcaption>
+      </figure>
+    </section>
+    <div class="container dl-layout">
+      <aside class="dl-route" aria-label="Your learning route">
+        <p class="dl-eyebrow">Your learning route</p>
+        <nav aria-label="Activity sections"><ol>
+          <li><a href="#predict" data-step-link="predict"><span class="dl-step-dot" aria-hidden="true">1</span><span>Predict<small>Your starting ideas</small></span><span class="dl-step-status visually-hidden">Not completed</span></a></li>
+          <li><a href="#experiment" data-step-link="experiment"><span class="dl-step-dot" aria-hidden="true">2</span><span>Experiment<small>Watch randomness unfold</small></span><span class="dl-step-status visually-hidden">Not completed</span></a></li>
+          <li><a href="#explain" data-step-link="explain"><span class="dl-step-dot" aria-hidden="true">3</span><span>Explain<small>Make sense of the pattern</small></span><span class="dl-step-status visually-hidden">Not completed</span></a></li>
+          <li><a href="#check" data-step-link="check"><span class="dl-step-dot" aria-hidden="true">4</span><span>Check<small>Try a new situation</small></span><span class="dl-step-status visually-hidden">Not completed</span></a></li>
+          <li><a href="#reflect" data-step-link="reflect"><span class="dl-step-dot" aria-hidden="true">5</span><span>Reflect<small>Keep your learning record</small></span><span class="dl-step-status visually-hidden">Not completed</span></a></li>
+        </ol></nav>
+        <label for="dl-progress" id="dl-progress-caption">0 of 5 steps completed</label>
+        <progress id="dl-progress" max="5" value="0">0 / 5</progress>
+        <p class="dl-save-note" id="dl-save-status" role="status">Progress is saved in this browser.</p>
+        <a class="dl-text-link" href="./probability-discovery-guide.html">Facilitator guide</a>
+        <a class="dl-text-link" href="./resources/probability-discovery-worksheet.html">Printable worksheet</a>
+      </aside>
+      <div class="dl-content">
+        <noscript><div class="dl-callout">Enable JavaScript to run the experiments and save answers. You can still read the explanation or use the <a href="./resources/probability-discovery-worksheet.html">printable worksheet</a>.</div></noscript>
+        <section class="dl-paper dl-intro" aria-labelledby="dl-goals-title">
+          <h2 id="dl-goals-title">What will you figure out?</h2>
+          <ul><li>How a probability differs from the results of a finite experiment.</li><li>Why a streak does not change the next independent toss.</li><li>How longer experiments can be more stable while their paths still wobble.</li></ul>
+          <p class="dl-model-note"><strong>Our model:</strong> tosses are independent, and the probability of heads stays fixed within each experiment. Begin with a fair coin, <strong>p = 0.50</strong>.</p>
+        </section>
+
+        <section class="dl-paper dl-stage" id="predict" aria-labelledby="dl-predict-title">
+          <div class="dl-stage-heading"><span class="dl-stage-tag dl-yellow">Predict</span><span class="dl-time">About 4 minutes</span></div>
+          <h2 id="dl-predict-title">Start with your intuition.</h2>
+          <p>Choose what you currently think. Save your predictions before experimenting; revisit them in the explanation section.</p>
+          <form id="dl-pre-form" novalidate>
+            <div id="dl-pre-questions"></div>
+            <label class="dl-label" for="dl-prediction-note">What do you expect to change between 10 tosses and 10,000 tosses? <span class="dl-optional">Optional</span></label>
+            <textarea id="dl-prediction-note" rows="3" maxlength="1500" placeholder="I expect… because…"></textarea>
+            <p class="dl-form-message" id="dl-pre-message" role="status"></p>
+            <div class="dl-actions"><button class="button" type="submit" id="dl-save-pre">Save my predictions</button><a class="dl-text-link" href="#experiment">Continue to the experiment</a></div>
+          </form>
+        </section>
+
+        <section class="dl-paper dl-stage" id="experiment" aria-labelledby="dl-experiment-title">
+          <div class="dl-stage-heading"><span class="dl-stage-tag dl-mint">Experiment</span><span class="dl-time">About 10 minutes</span></div>
+          <h2 id="dl-experiment-title">Give chance a little room.</h2>
+          <p>Follow one sequence, then compare fresh independent experiments. A new run replaces the current graph; your recent results stay in the notebook below.</p>
+          <details class="dl-task-list" open><summary>Your three experiment tasks</summary>
+            <ol><li><strong>Small samples:</strong> choose 10 tosses, then compare 5 experiments. Do they all end at one half?</li><li><strong>A longer path:</strong> start a run, add tosses, and look for a step that moves away from the target.</li><li><strong>Repeated samples:</strong> compare 5 experiments at 1,000 tosses, then at 10,000. Repeat if a batch looks surprising.</li></ol>
+            <p class="dl-small" id="dl-experiment-progress">To complete this step, compare five fair-coin runs at 10 tosses and at 1,000 or more tosses.</p>
+          </details>
+          <div class="dl-controls">
+            <div class="dl-control"><label for="dl-sample-size">Target number of tosses</label><select id="dl-sample-size"><option value="10">10 tosses</option><option value="100" selected>100 tosses</option><option value="1000">1,000 tosses</option><option value="10000">10,000 tosses</option></select></div>
+            <div class="dl-control dl-probability-control"><label for="dl-probability">Probability of heads: <output id="dl-probability-value" for="dl-probability">0.50</output></label><input type="range" id="dl-probability" min="0" max="1" step="0.05" value="0.5"><span class="dl-small" id="dl-model-caption">Fair coin · p stays fixed within each run</span></div>
+          </div>
+          <div class="dl-actions dl-sim-actions"><button class="button" id="dl-run" type="button">Start a fresh run</button><button class="button button-secondary" id="dl-compare" type="button">Compare 5 experiments</button></div>
+          <div class="dl-chart-heading"><h3 id="dl-chart-heading">Your experiment canvas</h3><span class="dl-chart-target" id="dl-target-caption">Dashed line: p = 0.50</span></div>
+          <figure class="dl-chart-figure">
+            <div id="dl-chart-shell" class="dl-chart-shell"><svg id="dl-chart" role="img" aria-labelledby="dl-chart-title dl-chart-description" viewBox="0 0 720 330"><title id="dl-chart-title">Running proportion of heads</title><desc id="dl-chart-description">No experiment has been run yet.</desc></svg></div>
+            <figcaption id="dl-chart-caption">Start a fresh run to draw the proportion of heads after each toss.</figcaption>
+          </figure>
+          <div class="dl-legend" id="dl-legend" aria-label="Chart legend"></div>
+          <div class="dl-stat-grid" aria-label="Experiment results"><div><span id="dl-stat-n-label">Tosses</span><strong id="dl-stat-n">—</strong></div><div><span id="dl-stat-heads-label">Heads</span><strong id="dl-stat-heads">—</strong></div><div><span id="dl-stat-proportion-label">Proportion</span><strong id="dl-stat-proportion">—</strong></div><div><span id="dl-stat-error-label">Distance from p</span><strong id="dl-stat-error">—</strong></div></div>
+          <div class="dl-actions dl-continue-actions"><button class="dl-small-button" id="dl-extend-to-size" type="button" disabled>Continue to selected total</button><button class="dl-small-button" id="dl-add-one" type="button" disabled>Add 1 toss</button><button class="dl-small-button" id="dl-add-hundred" type="button" disabled>Add 100 tosses</button><button class="dl-small-button" id="dl-wobble" type="button" disabled>Find a step away from p</button><button class="dl-text-button" id="dl-clear-chart" type="button">Clear graph</button></div>
+          <p id="dl-sim-message" class="dl-form-message" role="status">Continue buttons add to a single run. Changing p clears the graph and starts a new model.</p>
+          <div id="dl-wobble-note" class="dl-callout" hidden></div>
+          <div class="dl-table-wrap" id="dl-batch-wrap" hidden><table class="dl-table"><caption>All five results in this batch</caption><thead><tr><th scope="col">Run</th><th scope="col">Tosses</th><th scope="col">Heads</th><th scope="col">Proportion</th><th scope="col">Distance from p</th></tr></thead><tbody id="dl-batch-results"></tbody></table></div>
+          <p class="dl-small dl-sample-note">These are simulated samples. A particular batch can be unusual. Compare repeated batches; larger samples do not promise a better result in every individual run.</p>
+          <details class="dl-notebook"><summary>Experiment notebook <span id="dl-history-count">(0 entries)</span></summary><p class="dl-small">The 20 most recent actions are kept, including each run in a comparison. Each entry records its own p.</p><div class="dl-table-wrap"><table class="dl-table"><caption class="visually-hidden">Recent experiment actions</caption><thead><tr><th scope="col">Action</th><th scope="col">p</th><th scope="col">Tosses</th><th scope="col">Final proportion(s)</th></tr></thead><tbody id="dl-history"></tbody></table></div></details>
+          <label class="dl-label" for="dl-observation">What did you notice? <span class="dl-optional">Optional</span></label><textarea id="dl-observation" rows="3" maxlength="1500" placeholder="Compare the short and long experiments. Did any part of a path surprise you?"></textarea>
+          <p class="dl-small dl-extension"><strong>Try another model:</strong> after the fair-coin tasks, move p to 0.70. Which value should the proportions tend toward now? The checkpoint below still uses the fair-coin model.</p>
+          <a class="dl-text-link" href="#explain">Continue to the explanation</a>
+        </section>
+
+        <section class="dl-paper dl-stage" id="explain" aria-labelledby="dl-explain-title">
+          <div class="dl-stage-heading"><span class="dl-stage-tag dl-lilac">Explain</span><span class="dl-time">About 6 minutes</span></div>
+          <h2 id="dl-explain-title">Stable does not mean still.</h2>
+          <div class="dl-explanation"><h3>A probability describes the model.</h3><p>The probability p applies to each toss. The observed proportion describes the results collected so far.</p><p class="dl-equation" aria-label="Observed proportion equals number of heads divided by number of tosses"><span>Observed proportion</span><span aria-hidden="true">=</span><span class="dl-fraction"><span>heads so far</span><span>tosses so far</span></span></p><p>A fair coin has p = 0.5. A finite experiment can still finish above or below one half.</p></div>
+          <div class="dl-explanation"><h3>Randomness does not keep a balancing account.</h3><p>Six heads in a row do not make tails more likely on the next independent toss. The probability is still one half. Earlier results make up a smaller fraction of a growing experiment, but later tosses do not have to “pay back” an imbalance.</p></div>
+          <div class="dl-explanation"><h3>A long path can still wobble.</h3><p>The law of large numbers does not promise that every new toss moves the proportion closer to p. With independent tosses and fixed p, larger samples make substantial deviations less likely. This allows short-run movement in either direction.</p></div>
+          <div class="dl-counterexample"><span class="dl-eyebrow">A tiny counterexample</span><p>Suppose you have <strong>50 heads in 100 tosses</strong>. One more head changes the proportion from <strong>0.5000</strong> to <strong>51/101 ≈ 0.5050</strong>.</p><p>More data, slightly farther from one half. That single step is perfectly compatible with the law of large numbers.</p></div>
+          <button class="dl-small-button" type="button" id="dl-review-pre">Review my predictions</button><div id="dl-prediction-review" class="dl-review" hidden></div>
+          <details class="dl-proof"><summary>Why it works · optional mathematical detail</summary><p>Let X<sub>i</sub> be 1 for heads and 0 for tails. For independent tosses with the same probability p, write p̂<sub>n</sub> = (X<sub>1</sub> + ⋯ + X<sub>n</sub>)/n.</p><p class="dl-formula">E[p̂<sub>n</sub>] = p<br>Var(p̂<sub>n</sub>) = p(1 − p)/n</p><p>Independence makes the variances add; dividing the sum by n divides its variance by n². For every fixed ε &gt; 0, Chebyshev’s inequality gives:</p><p class="dl-formula">P(|p̂<sub>n</sub> − p| ≥ ε) ≤ p(1 − p)/(nε²) → 0 as n → ∞.</p><p>This proves convergence in probability. The right-hand side is an upper bound, not an exact probability, and may be larger than 1 for small n. The statement does not prescribe the direction of each step on a path.</p><p class="dl-small">For more background: <a href="./lesson.html?id=pr-lln">Law of Large Numbers</a> and <a href="./lesson.html?id=pr-chebyshev">Markov &amp; Chebyshev Inequalities</a>. Further reading: Sheldon Ross, <em>A First Course in Probability</em>, chapters on expectation and limit theorems. The activities and wording here are prepared for MathBridge.</p></details>
+          <form id="dl-explain-form" novalidate><label class="dl-label" for="dl-explanation-note">Explain in your own words: does the 50/100 to 51/101 example contradict the law of large numbers?</label><textarea id="dl-explanation-note" rows="3" maxlength="1500" required placeholder="It does / does not contradict it because…"></textarea><p class="dl-small">This written explanation is for reflection and facilitator review; it is not automatically graded.</p><p class="dl-form-message" id="dl-explain-message" role="status"></p><div class="dl-actions"><button class="button" type="submit">Save my explanation</button><a class="dl-text-link" href="#check">Continue to the checkpoint</a></div></form>
+        </section>
+
+        <section class="dl-paper dl-stage" id="check" aria-labelledby="dl-check-title">
+          <div class="dl-stage-heading"><span class="dl-stage-tag dl-peach">Check</span><span class="dl-time">About 5 minutes</span></div>
+          <h2 id="dl-check-title">Carry the idea somewhere new.</h2>
+          <p>Try three fresh questions. All tosses and spins in these questions are independent, with the probabilities stated in the question.</p>
+          <form id="dl-post-form" novalidate><div id="dl-post-questions"></div><p class="dl-form-message" id="dl-post-message" role="status"></p><div class="dl-actions"><button class="button" id="dl-submit-post" type="submit">Check my understanding</button><button class="button button-secondary" id="dl-retry-post" type="button" hidden>Try these questions again</button></div></form>
+          <div id="dl-score-card" class="dl-score-card" aria-live="polite" hidden></div>
+          <p class="dl-small">Your first checkpoint attempt is kept separately from later practice attempts. A three-question score is a snapshot of these concepts, not a validated measure of learning.</p>
+        </section>
+
+        <section class="dl-paper dl-stage" id="reflect" aria-labelledby="dl-reflect-title">
+          <div class="dl-stage-heading"><span class="dl-stage-tag dl-pink">Reflect</span><span class="dl-time">About 3 minutes</span></div>
+          <h2 id="dl-reflect-title">Leave a note for your future self.</h2>
+          <form id="dl-feedback-form" novalidate>
+            <label class="dl-label" for="dl-feedback-idea">What is one idea you understand more clearly now?</label><textarea id="dl-feedback-idea" rows="3" maxlength="1500" required placeholder="One idea I can now explain is…"></textarea>
+            <label class="dl-label" for="dl-feedback-stuck">Where did you get stuck? <span class="dl-optional">Optional</span></label><textarea id="dl-feedback-stuck" rows="2" maxlength="1500" placeholder="A question, explanation, or control that needs another look…"></textarea>
+            <label class="dl-label" for="dl-feedback-fix">Did you notice anything that needs fixing? <span class="dl-optional">Optional</span></label><textarea id="dl-feedback-fix" rows="2" maxlength="1500" placeholder="Tell us which part and what happened."></textarea>
+            <label class="dl-label" for="dl-session-label">Activity code <span class="dl-optional">Optional · use a code from your facilitator, not your name</span></label><input id="dl-session-label" type="text" maxlength="60" autocomplete="off" placeholder="For example: probability-group-A">
+            <p class="dl-local-note">Your responses stay in this browser. They are <strong>not automatically sent to MathBridge</strong>. Download your learning record and share it with your facilitator if you choose.</p>
+            <p class="dl-form-message" id="dl-feedback-message" role="status"></p><button class="button" type="submit">Save my reflection</button>
+          </form>
+          <div class="dl-record-panel"><h3>Your learning record</h3><p id="dl-session-caption" class="dl-small">A random session ID is created on this device.</p><p id="dl-completion-message">Complete the five steps to finish this activity. You can download your work at any time.</p><div class="dl-actions"><button class="button button-secondary" id="dl-download-text" type="button">Download learning record</button><button class="dl-small-button" id="dl-download-csv" type="button">Export CSV</button></div><p class="dl-small">The text file includes answers, observations, recent experiments, and feedback. CSV contains one summary row for a facilitator’s spreadsheet. Files include your written responses; review them before sharing.</p><p id="dl-export-message" class="dl-form-message" role="status"></p></div>
+          <div class="dl-next-links"><a href="./lesson.html?id=pr-lln">Read the LLN lesson</a><a href="./math-lab.html#lln">Open the standalone simulator</a><a href="./practice.html">Explore more practice</a></div>
+          <details class="dl-reset"><summary>Start again on this device</summary><p>Download any work you want to keep first. Starting a new session clears this activity’s saved answers, experiments, and reflections. Your other MathBridge progress stays as it is.</p><button class="dl-small-button" id="dl-reset-session" type="button">Clear this activity and start again</button></details>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><p><strong>MathBridge</strong> · Open-access math learning, built with curiosity.</p><div class="footer-links"><a href="./probability-discovery-guide.html">Facilitator guide</a><a href="./about.html">About</a><a href="https://github.com/yanjiahuang722/mathbridge" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></footer>
+</body>
+</html>

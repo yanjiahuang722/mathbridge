@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical 30-minute teaching guide for the MathBridge Probability Discovery Lab, with discussion prompts, answer explanations, and a printable student worksheet.">
+  <meta name="theme-color" content="#172f50">
+  <title>Probability Discovery Lab · Teaching Guide | MathBridge</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/probability-discovery.css">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <script defer src="./js/app.js"></script>
+</head>
+<body class="discovery-page dl-guide-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./index.html" aria-label="MathBridge home"><span class="brand-mark" aria-hidden="true">Σ</span> MathBridge</a>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">☰ Menu</button>
+      <nav class="nav-links" id="site-nav" aria-label="Main navigation">
+        <a href="./index.html">Home</a>
+        <a href="./learn.html">Learn</a>
+        <a href="./math-lab.html">Math Lab</a>
+        <a href="./practice.html">Practice</a>
+        <a href="./about.html">About</a>
+      </nav>
+      <a class="nav-start" href="./probability-discovery.html">Open the lesson</a>
+    </div>
+  </header>
+  <main class="container dl-guide" id="main">
+    <header class="dl-guide-intro">
+      <p class="dl-eyebrow">For facilitators</p>
+      <h1>Probability Discovery Lab<br>Teaching guide</h1>
+      <p class="lead">Help learners connect a probability model to what they actually see in repeated experiments.</p>
+      <p class="dl-muted">About 30 minutes · Small groups or individual learners · No calculus required</p>
+      <div class="hero-actions dl-no-print">
+        <a class="button" href="./probability-discovery.html">Open the discovery lab</a>
+        <a class="button button-secondary" href="./resources/probability-discovery-worksheet.html">Student worksheet</a>
+        <button class="button button-secondary" type="button" onclick="window.print()">Print this guide</button>
+      </div>
+    </header>
+
+    <section class="dl-paper" aria-labelledby="prepare-title">
+      <p class="dl-eyebrow">Before the session</p>
+      <h2 id="prepare-title">A clear question and a simple model</h2>
+      <p><strong>Central question:</strong> Why do larger samples usually give more stable proportions, even when an individual running proportion keeps moving?</p>
+      <p><strong>Prerequisites:</strong> Fractions, percentages, and the idea that a probability lies between 0 and 1. The optional mathematical explanation uses expectation and variance.</p>
+      <p><strong>Model:</strong> Independent coin tosses with the same fixed probability of heads. Start with a fair coin, <var>p</var> = 0.5. A change of <var>p</var> starts a different model and should start a fresh experiment.</p>
+      <h3>Learning goals</h3>
+      <ul>
+        <li>Distinguish the probability of one outcome from its observed proportion in a finite sample.</li>
+        <li>Explain why earlier independent outcomes do not change the next outcome's probability.</li>
+        <li>Compare variability across sample sizes without expecting every step of a running proportion to approach the target.</li>
+      </ul>
+      <h3>Prepare</h3>
+      <ul>
+        <li>Open the discovery lab and check the controls on the devices your group will use.</li>
+        <li>Print one worksheet per learner, or let learners use the browser notes. One device per pair also works.</li>
+        <li>Choose an optional shared session code if you need to group voluntarily shared records.</li>
+        <li>Use a fresh session for a new learner. Do not carry a previous learner's answers into a new session.</li>
+        <li>Leave initial predictions uncorrected until learners have had time to experiment.</li>
+      </ul>
+    </section>
+
+    <section class="dl-paper" aria-labelledby="timing-title">
+      <p class="dl-eyebrow">A suggested pace</p>
+      <h2 id="timing-title">Thirty minutes together</h2>
+      <div class="dl-table-wrap">
+        <table>
+          <caption>Suggested teaching schedule</caption>
+          <thead><tr><th scope="col">Time</th><th scope="col">Activity</th><th scope="col">Facilitator prompt</th></tr></thead>
+          <tbody>
+            <tr><td>0–4 min</td><td>Predict</td><td>“What do you expect? What makes you think that?” Save the first answers.</td></tr>
+            <tr><td>4–14 min</td><td>Experiment</td><td>Repeat small runs, extend one path, then compare batches at different sample sizes.</td></tr>
+            <tr><td>14–20 min</td><td>Explain</td><td>Discuss finite variation, independence, and a path that temporarily moves away from the target.</td></tr>
+            <tr><td>20–25 min</td><td>Check</td><td>Let learners answer the three new questions individually before discussing explanations.</td></tr>
+            <tr><td>25–28 min</td><td>Discuss</td><td>Ask for an explanation in words, including the 50/100 to 51/101 example below.</td></tr>
+            <tr><td>28–30 min</td><td>Reflect</td><td>Collect one useful idea and one remaining question. Offer export or printing.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="dl-muted">Adjust the pace to the group's needs. The mathematical extension can be saved for another session.</p>
+    </section>
+
+    <section class="dl-paper" aria-labelledby="facilitate-title">
+      <p class="dl-eyebrow">During the experiment</p>
+      <h2 id="facilitate-title">Let the observations do some work</h2>
+      <h3>Repeat a small experiment</h3>
+      <p>Set <var>p</var> = 0.5. Run five fresh experiments of 10 tosses and record their final proportions. Ask: “Does a fair coin have to give exactly five heads? Are repeated experiments identical?”</p>
+      <h3>Follow a single running proportion</h3>
+      <p>Extend one experiment through 100, 1,000, and 10,000 tosses. Make the distinction between <strong>adding tosses to the same path</strong> and <strong>starting a fresh path</strong> explicit. Ask learners to find a section that moves away from 0.5.</p>
+      <h3>Compare many fresh experiments</h3>
+      <p>Compare batches at 10, 100, 1,000, and 10,000 tosses. Focus on the spread of final <em>proportions</em>, not raw head-count differences. Ask: “Which results are more concentrated? Does that guarantee every large sample is closer than every small one?”</p>
+      <p>Keep unusual results in the discussion. A particular batch can be atypical; repeat it and compare. Do not select only paths that support a smooth-looking story.</p>
+      <h3>Optional: change the coin</h3>
+      <p>Start a new experiment with <var>p</var> = 0.7. Ask learners to identify the new target. Explain that a fixed probability can be different from 0.5; the same reasoning concerns that selected probability.</p>
+    </section>
+
+    <section class="dl-paper" aria-labelledby="prediction-key-title">
+      <p class="dl-eyebrow">Answer notes</p>
+      <h2 id="prediction-key-title">Initial predictions: B · C · A</h2>
+      <p>Use these explanations after the first exploration. Initial uncertainty is useful information for your teaching.</p>
+      <div class="dl-table-wrap">
+        <table>
+          <caption>Initial prediction answers and common misconceptions</caption>
+          <thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">What to explain</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1. Ten fair-coin tosses</th><td>B</td><td>The number of heads can vary. Probability 0.5 is not a requirement for an exact half-and-half split. Counts from 0 to 10 are not equally likely: many sequences give five heads, but only one gives ten heads.</td></tr>
+            <tr><th scope="row">2. Six heads, then a new toss</th><td>C</td><td>The next-tail probability remains exactly 0.5. Independent tosses neither compensate for a streak nor become more likely to continue it.</td></tr>
+            <tr><th scope="row">3. Longer independent experiments</th><td>A</td><td>Final proportions are generally more concentrated around the target for larger samples. A single running proportion can still move away from the target.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="dl-paper" aria-labelledby="checkpoint-key-title">
+      <p class="dl-eyebrow">Answer notes</p>
+      <h2 id="checkpoint-key-title">Checkpoint: C · A · B</h2>
+      <div class="dl-table-wrap">
+        <table>
+          <caption>Checkpoint answers and interpretation</caption>
+          <thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">What to explain</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1. Sixty-two heads in 100 tosses</th><td>C</td><td>This is possible under the fair-coin model. It does not force future compensation. Saying the outcome is possible also does not establish whether an unknown real coin is fair.</td></tr>
+            <tr><th scope="row">2. Five blues on a fair spinner</th><td>A</td><td>The next-red probability is 1/2 because the spins are independent and the spinner's probability is unchanged.</td></tr>
+            <tr><th scope="row">3. Batches of 10 and 1,000 tosses</th><td>B</td><td>The larger samples are generally more concentrated around 0.5. There is no guarantee that every larger sample beats every smaller sample, or that a path stays at 0.5 once it reaches it.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3>Open explanation: 50/100 becomes 51/101</h3>
+      <p>After 100 tosses with 50 heads, the proportion is exactly 0.5. If the next toss is heads, the proportion becomes 51/101, approximately 0.505. It has moved away from 0.5. This does <strong>not</strong> contradict the law of large numbers, which does not require step-by-step improvement.</p>
+      <p>A useful learner explanation identifies both the change in the proportion and the distinction between a long-run probabilistic statement and a rule for every individual step.</p>
+    </section>
+
+    <section class="dl-paper" aria-labelledby="math-note-title">
+      <p class="dl-eyebrow">Optional mathematical background</p>
+      <h2 id="math-note-title">Why larger samples concentrate</h2>
+      <p>For independent Bernoulli variables <var>X</var><sub>1</sub>, …, <var>X</var><sub>n</sub> with the same success probability <var>p</var>, let <var>p̂</var><sub>n</sub> = (<var>X</var><sub>1</sub> + ⋯ + <var>X</var><sub>n</sub>)/<var>n</var>.</p>
+      <p class="dl-formula">E[<var>p̂</var><sub>n</sub>] = <var>p</var>, &nbsp; Var(<var>p̂</var><sub>n</sub>) = <var>p</var>(1 − <var>p</var>)/<var>n</var>.</p>
+      <p>For every fixed ε &gt; 0, Chebyshev's inequality gives</p>
+      <p class="dl-formula">P(|<var>p̂</var><sub>n</sub> − <var>p</var>| ≥ ε) ≤ <var>p</var>(1 − <var>p</var>)/(<var>n</var>ε<sup>2</sup>) → 0.</p>
+      <p>This proves convergence in probability for this model. The bound concerns a deviation at a chosen sample size; it does not determine the direction of successive points along a sample path. A bound above 1 is simply uninformative and can be replaced by 1.</p>
+    </section>
+
+    <section class="dl-paper" aria-labelledby="records-title">
+      <p class="dl-eyebrow">After the session</p>
+      <h2 id="records-title">Collect useful feedback, then revise</h2>
+      <p>The learning record is saved in the learner's browser, not automatically sent to MathBridge. If you want to collect it, explain the purpose and ask learners to voluntarily export and share it through your agreed channel. Exported files may include written answers and feedback; review them before sharing further.</p>
+      <ul>
+        <li>Use optional nicknames or session codes. This activity does not require names, email addresses, or a roster.</li>
+        <li>Keep distinct participants separate from repeat attendance. A browser record alone does not verify a unique student.</li>
+        <li>When comparing initial and final answers, report the number of learners who completed both and describe the questions being compared.</li>
+        <li>A small, uncontrolled pilot can describe observed responses. It does not establish that the website caused a particular learning gain.</li>
+        <li>For public updates or uploads, share anonymous summaries rather than learner lists or identifiable responses.</li>
+      </ul>
+      <h3>A short facilitator reflection</h3>
+      <ol>
+        <li>Where did learners hesitate or disagree?</li>
+        <li>Which explanation or control needs a change?</li>
+        <li>What will you change before the next session?</li>
+        <li>How will the next session help you judge whether that change was useful?</li>
+      </ol>
+      <p>Record your actual date, participant count, activities, feedback, and changes. Keep the original predictions and later responses distinct.</p>
+      <div class="hero-actions dl-no-print">
+        <a class="button" href="./probability-discovery.html">Return to the discovery lab</a>
+        <a class="button button-secondary" href="./resources/probability-discovery-worksheet.html">Open the student worksheet</a>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>MathBridge</strong> · Open-access math learning, built with curiosity.</p>
+      <div class="footer-links"><a href="./about.html">About</a><a href="./probability-discovery.html">Discovery Lab</a><a href="./resources/probability-discovery-worksheet.html">Worksheet</a></div>
+    </div>
+  </footer>
+</body>
+</html>
