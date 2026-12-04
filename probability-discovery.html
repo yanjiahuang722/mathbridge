@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="./css/probability-discovery.css">
   <script defer src="./js/app.js"></script>
   <script defer src="./js/discovery-model.js"></script>
+  <script defer src="./js/feedback-utils.js"></script>
+  <script defer src="./js/feedback-config.js"></script>
   <script defer src="./js/probability-discovery.js"></script>
 </head>
 <body class="discovery-page">
@@ -142,12 +144,29 @@
             <p class="dl-form-message" id="dl-feedback-message" role="status"></p><button class="button" type="submit">Save my reflection</button>
           </form>
           <div class="dl-record-panel"><h3>Your learning record</h3><p id="dl-session-caption" class="dl-small">A random session ID is created on this device.</p><p id="dl-completion-message">Complete the five steps to finish this activity. You can download your work at any time.</p><div class="dl-actions"><button class="button button-secondary" id="dl-download-text" type="button">Download learning record</button><button class="dl-small-button" id="dl-download-csv" type="button">Export CSV</button></div><p class="dl-small">The text file includes answers, observations, recent experiments, and feedback. CSV contains one summary row for a facilitator’s spreadsheet. Files include your written responses; review them before sharing.</p><p id="dl-export-message" class="dl-form-message" role="status"></p></div>
+          <section class="dl-online-submit" aria-labelledby="dl-share-title">
+            <div class="dl-stage-heading"><span class="dl-stage-tag dl-peach">Optional sharing</span></div>
+            <h3 id="dl-share-title">Send your learning record to MathBridge</h3>
+            <p>You can keep this activity private. If you choose to share it, MathBridge will receive your recorded scores, selected answer letters, experiment summary, written observations and reflections, optional activity code, and a randomly generated session ID through Formspree. <strong>No account or real name is required.</strong></p>
+            <p class="dl-small">The learning record is sent only when you review the preview, check the consent box, and click Submit. It goes to a separate MathBridge Lab Records inbox. Only submit work you are comfortable sharing. Do not include your full name, email, contact information, school ID, or another person's personal information in your notes. If you are a minor, follow your teacher or guardian's guidance before sharing learning records.</p>
+            <div class="dl-actions"><button class="button button-secondary" id="dl-preview-submission" type="button">Review what will be sent</button></div>
+            <pre class="dl-record-preview" id="dl-record-preview" hidden tabindex="0"></pre>
+            <form id="dl-online-form" method="post" novalidate>
+              <input type="hidden" name="submission_source" value="Probability Discovery Lab">
+              <input type="hidden" name="_subject" value="MathBridge — Probability Discovery Lab record">
+              <div id="dl-online-fields"></div>
+              <label class="dl-send-consent"><input id="dl-online-consent" type="checkbox" required> I have reviewed what this form sends and agree to share this learning record with the MathBridge project via Formspree.</label>
+              <div class="dl-actions"><button class="button" id="dl-submit-online" type="submit" disabled>Submit learning record</button><span class="dl-small" id="dl-online-hint">Send to the dedicated Lab Records form after review and consent.</span></div>
+              <p class="dl-form-message" id="dl-online-message" role="status" aria-live="polite"></p>
+            </form>
+            <p class="dl-small">A local Save or Download is not an online submission. After you click Submit, check the Formspree confirmation page to see if the record was accepted. The MathBridge website cannot verify delivery by itself.</p>
+          </section>
           <div class="dl-next-links"><a href="./lesson.html?id=pr-lln">Read the LLN lesson</a><a href="./math-lab.html#lln">Open the standalone simulator</a><a href="./practice.html">Explore more practice</a></div>
           <details class="dl-reset"><summary>Start again on this device</summary><p>Download any work you want to keep first. Starting a new session clears this activity’s saved answers, experiments, and reflections. Your other MathBridge progress stays as it is.</p><button class="dl-small-button" id="dl-reset-session" type="button">Clear this activity and start again</button></details>
         </section>
       </div>
     </div>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><p><strong>MathBridge</strong> · Open-access math learning, built with curiosity.</p><div class="footer-links"><a href="./probability-discovery-guide.html">Facilitator guide</a><a href="./about.html">About</a><a href="https://github.com/yanjiahuang722/mathbridge" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><p><strong>MathBridge</strong> · Open-access math learning, built with curiosity.</p><div class="footer-links"><a data-feedback-link href="./feedback.html?section=discovery">Feedback</a><a href="./probability-discovery-guide.html">Facilitator guide</a><a href="./about.html">About</a><a href="https://github.com/yanjiahuang722/mathbridge" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></footer>
 </body>
 </html>

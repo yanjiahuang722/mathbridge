@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Help improve MathBridge. Report a mathematics correction, an unclear explanation, a tool issue, or an idea for the website. No account or name is required on this form.">
+  <meta name="theme-color" content="#172f50">
+  <title>Feedback | MathBridge</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="stylesheet" href="./css/feedback.css">
+  <script defer src="./js/app.js"></script>
+  <script defer src="./js/feedback-config.js"></script>
+  <script defer src="./js/feedback-utils.js"></script>
+  <script defer src="./js/feedback.js"></script>
+</head>
+<body class="feedback-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="./index.html" aria-label="MathBridge home"><span class="brand-mark" aria-hidden="true">Σ</span> MathBridge</a>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false">Menu</button>
+      <nav class="nav-links" id="site-nav" aria-label="Main navigation">
+        <a href="./index.html">Home</a><a href="./learn.html">Learn</a><a href="./math-lab.html">Math Lab</a><a href="./practice.html">Practice</a><a href="./about.html">About</a>
+      </nav>
+      <a class="nav-start" href="./learn.html">Start learning</a>
+    </div>
+  </header>
+  <main id="main" class="container fb-main">
+    <nav class="fb-breadcrumb" aria-label="Breadcrumb"><a href="./index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Feedback</span></nav>
+    <section class="fb-hero" aria-labelledby="fb-title">
+      <div>
+        <span class="fb-eyebrow">A note can make a difference.</span>
+        <h1 id="fb-title">Help make<br>MathBridge <span class="underline-accent">clearer.</span></h1>
+        <p class="fb-lead">Found a mistake, got stuck, or thought of a better way to explain something? Leave a specific note about any part of the website.</p>
+      </div>
+      <aside class="fb-margin-note" aria-label="How feedback helps">
+        <span class="fb-note-label">In the margin</span>
+        <p>A question.<br>A correction.<br>A better explanation.</p>
+        <span class="fb-note-caption">Small observations help the next learner.</span>
+      </aside>
+    </section>
+    <div class="fb-layout">
+      <section class="fb-paper" aria-labelledby="fb-form-title">
+        <div class="fb-form-heading"><h2 id="fb-form-title">Your feedback</h2><p>Fields marked <span aria-hidden="true">*</span> are required. Your name is not needed.</p></div>
+        <div id="fb-connection" class="fb-notice" data-state="unavailable" role="status">
+          <strong id="fb-connection-title">Online sending is not available yet.</strong>
+          <p id="fb-connection-detail">You can write a note and copy or download it below. These actions keep a copy without sending it.</p>
+        </div>
+        <noscript><p class="fb-notice">Enable JavaScript to use this form. You can also <a href="https://github.com/yanjiahuang722/mathbridge/issues" target="_blank" rel="noopener noreferrer">report a public issue on GitHub</a>.</p></noscript>
+        <div id="fb-context-choice" class="fb-context-choice" hidden>
+          <p id="fb-context-description"></p>
+          <button type="button" class="fb-text-button" id="fb-use-incoming">Start a new note for this page</button>
+        </div>
+        <form id="feedback-form" method="post" novalidate>
+          <fieldset id="fb-fields" disabled>
+            <legend class="visually-hidden">Website feedback details</legend>
+            <div class="fb-two-fields">
+              <div class="fb-field">
+                <label for="fb-section">Which part of MathBridge? <span class="fb-required" aria-hidden="true">*</span></label>
+                <select id="fb-section" name="page_section" required>
+                  <option value="">Choose a section</option>
+                  <option value="home">Home</option><option value="learn">Learn</option><option value="math-lab">Math Lab</option><option value="practice">Practice</option><option value="discovery">Probability Discovery Lab</option><option value="about">About</option><option value="other">Other</option>
+                </select>
+              </div>
+              <div class="fb-field">
+                <label for="fb-kind">What would you like to share? <span class="fb-required" aria-hidden="true">*</span></label>
+                <select id="fb-kind" name="feedback_type" required>
+                  <option value="">Choose a type</option>
+                  <option value="correction">Content or answer correction</option><option value="explanation">Unclear explanation</option><option value="tool">Math tool issue</option><option value="website">Website issue</option><option value="idea">Suggestion</option>
+                </select>
+              </div>
+            </div>
+            <div class="fb-field">
+              <label for="fb-location">Chapter, question, or tool <span class="fb-optional">Optional</span></label>
+              <input id="fb-location" name="location" type="text" maxlength="160" placeholder="For example: GCD &amp; Euclidean Algorithm, question 2">
+            </div>
+            <div class="fb-field">
+              <label for="fb-message">Tell us what you noticed <span class="fb-required" aria-hidden="true">*</span></label>
+              <p class="fb-field-help" id="fb-message-help">For an error, include the example or inputs, what happened, and what you expected. For a suggestion, tell us what would help you learn.</p>
+              <textarea id="fb-message" name="message" rows="6" maxlength="4000" required aria-describedby="fb-message-help fb-count" placeholder="I was working on…"></textarea>
+              <span id="fb-count" class="fb-count">0 / 4,000 characters</span>
+            </div>
+            <div class="fb-field">
+              <label for="fb-source">Page address <span class="fb-optional">Optional</span></label>
+              <input id="fb-source" name="source_page" type="url" maxlength="512" placeholder="https://learnmathbridge.org/…" aria-describedby="fb-source-help">
+              <p id="fb-source-help" class="fb-field-help">A Feedback link can fill this in for you. Only the MathBridge page, lesson ID, and tool section are included.</p>
+              <p id="fb-source-caption" class="fb-source-caption" hidden></p>
+            </div>
+            <div class="fb-field">
+              <label for="fb-email">Email for a reply <span class="fb-optional">Optional</span></label>
+              <input id="fb-email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" aria-describedby="fb-email-help">
+              <p id="fb-email-help" class="fb-field-help">Leave this blank if you do not need a reply.</p>
+            </div>
+            <div class="fb-honeypot" aria-hidden="true"><label for="fb-website">Leave this field empty</label><input id="fb-website" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+            <input id="fb-page-title" name="page_title" type="hidden" value="">
+            <input id="fb-subject" name="_subject" type="hidden" value="MathBridge website feedback">
+            <input type="hidden" name="submission_source" value="Website Feedback">
+            <input name="form_version" type="hidden" value="mathbridge-feedback-1">
+          </fieldset>
+          <p id="fb-form-status" class="fb-form-status" role="status" aria-live="polite"></p>
+          <div class="fb-send-row"><button class="button" id="fb-send" type="submit" disabled>Send feedback</button><span id="fb-send-hint">Online sending is not connected.</span></div>
+          <p class="fb-delivery-note" id="fb-delivery-note">When online sending is enabled, the form is sent to MathBridge through Formspree. The service may ask you to verify your submission and will show whether it was accepted.</p>
+        </form>
+        <section class="fb-draft-tools" aria-labelledby="fb-draft-title">
+          <h3 id="fb-draft-title">Keep a copy of your note</h3>
+          <p id="fb-draft-status" class="fb-draft-status" role="status">You can keep a copy of your note.</p>
+          <div class="fb-copy-actions">
+            <button class="button button-secondary" id="fb-copy" type="button" disabled>Copy note</button>
+            <button class="button button-secondary" id="fb-download" type="button" disabled>Download note</button>
+            <button class="fb-text-button" id="fb-clear" type="button" disabled>Clear draft</button>
+          </div>
+          <p id="fb-copy-status" class="fb-field-help" role="status"></p>
+          <div id="fb-manual-copy" hidden><label for="fb-copy-text">Select and copy this text</label><textarea id="fb-copy-text" rows="8" readonly></textarea></div>
+        </section>
+      </section>
+      <aside class="fb-side">
+        <section class="fb-side-note fb-note-mint">
+          <span class="fb-note-label">A helpful note</span>
+          <h2>Make it easy to find.</h2>
+          <ul><li>Name the lesson, question, or tool.</li><li>Include the numbers you tried.</li><li>Describe the result you expected.</li></ul>
+          <p>One clear example is often enough to get started.</p>
+        </section>
+        <section class="fb-side-note fb-note-pink">
+          <span class="fb-note-label">Learning reflection</span>
+          <h2>Finishing the Discovery Lab?</h2>
+          <p>Use its Reflect step to keep your learning notes. This form is for feedback about the website.</p>
+          <a href="./probability-discovery.html#reflect">Return to Reflect</a>
+        </section>
+        <section class="fb-side-note fb-note-plain">
+          <h2>Prefer GitHub?</h2>
+          <p>You can report an issue there too. GitHub issues are public; leave out your email and any private information.</p>
+          <a href="https://github.com/yanjiahuang722/mathbridge/issues" target="_blank" rel="noopener noreferrer">Open the issue tracker</a>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><p><strong>MathBridge</strong> · Open-access math learning, built with curiosity.</p><div class="footer-links"><a href="./learn.html">Learn</a><a href="./about.html">About</a><a href="./feedback.html" aria-current="page">Feedback</a><a href="https://github.com/yanjiahuang722/mathbridge" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></footer>
+</body>
+</html>

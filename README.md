@@ -39,3 +39,7 @@ MathBridge is a free, student-built mathematics learning website in HTML/CSS/Jav
 - This release **does not publish your GitHub repository for you**; it only gives you the files to deploy.
 - Some handwritten fonts may differ slightly depending on the fonts installed on each visitor's computer. No external font downloads are required.
 - This is educational content, not a claim that the site's original question bank has been independently peer reviewed.
+
+## Feedback and Lab submissions
+
+MathBridge uses **two separate Formspree forms** for Website Feedback and voluntary Probability Discovery Lab learning records. Setup and verification: [TWO_FORMS_SETUP.md](TWO_FORMS_SETUP.md). Submissions require an explicit click; completing a lesson does not automatically send data.

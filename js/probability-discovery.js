@@ -674,6 +674,121 @@
       ? 'Reflection saved in this browser. To share it, download your learning record and send the file to your facilitator.'
       : 'Reflection recorded for this open session. Browser saving is unavailable; download your record before leaving. You can share the downloaded file with your facilitator.');
   });
+  // Voluntary Formspree submission. This never sends anything automatically.
+  const labFormEndpoint = window.MathBridgeFeedbackTools
+    ? window.MathBridgeFeedbackTools.validateEndpoint((window.MathBridgeFeedbackConfig || {}).labFormspreeEndpoint)
+    : '';
+  const onlineForm = $('dl-online-form');
+  const onlineButton = $('dl-submit-online');
+  const onlineFields = $('dl-online-fields');
+  let onlineSubmitting = false;
+  let previewWasShown = false;
+  let reviewedRecord = null;
+  const attemptedKey = 'mathbridge.discovery.last-submit-attempt.v1';
+  function wasSubmissionAttempted() {
+    try { return window.sessionStorage.getItem(attemptedKey) === state.sessionId; }
+    catch (_) { return false; }
+  }
+  function markSubmissionAttempted() {
+    try { window.sessionStorage.setItem(attemptedKey, state.sessionId); }
+    catch (_) { /* Storage is optional; the server confirmation is authoritative. */ }
+  }
+  function sendFields() {
+    captureNotes();
+    return {
+      module: 'Probability Discovery Lab v1',
+      session_id: state.sessionId,
+      activity_code: state.notes.activityCode || '',
+      recorded_at: new Date().toISOString(),
+      completed_steps: STEPS.filter(function (step) { return completions()[step]; }).join('; '),
+      prediction_score_out_of_3: state.pre ? M.gradeQuestions(M.PRE_QUESTIONS, state.pre.answers).score : 'not completed',
+      first_checkpoint_score_out_of_3: state.postFirst ? M.gradeQuestions(M.POST_QUESTIONS, state.postFirst.answers).score : 'not completed',
+      latest_checkpoint_score_out_of_3: state.postLatest ? M.gradeQuestions(M.POST_QUESTIONS, state.postLatest.answers).score : 'not completed',
+      checkpoint_attempts: state.postAttempts,
+      prediction_answer_letters: state.pre ? state.pre.answers.map(function (n) { return String.fromCharCode(65 + n); }).join(' ') : '',
+      first_checkpoint_answer_letters: state.postFirst ? state.postFirst.answers.map(function (n) { return String.fromCharCode(65 + n); }).join(' ') : '',
+      prediction_note: state.notes.prediction,
+      experiment_observations: state.notes.observation,
+      explanation: state.notes.explanation,
+      clearer_idea: state.notes.idea,
+      got_stuck: state.notes.stuck,
+      suggested_fix: state.notes.fix,
+      recent_experiments: state.history.slice(-3).map(function (entry) {
+        return entry.action + ': ' + entry.results.map(function (r) { return 'p=' + r.p + ', n=' + r.n + ', sample=' + fixed(r.proportion); }).join(' | ');
+      }).join('\n'),
+      consent_to_share: 'Yes — explicitly selected by learner'
+    };
+  }
+  function populateOnlineFields(data) {
+    onlineFields.replaceChildren();
+    Object.keys(data).forEach(function (key) {
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = key;
+      input.value = String(data[key]);
+      onlineFields.append(input);
+    });
+  }
+  $('dl-preview-submission').addEventListener('click', function () {
+    const data = sendFields();
+    persist();
+    reviewedRecord = data;
+    populateOnlineFields(data);
+    $('dl-record-preview').textContent = Object.keys(data).map(function (key) { return key.replace(/_/g, ' ') + ': ' + data[key]; }).join('\n\n');
+    $('dl-record-preview').hidden = false;
+    previewWasShown = true;
+    message('dl-online-message', 'Preview ready. Sharing is optional. Tick the consent checkbox only if you want to submit this record.');
+  });
+  onlineForm.addEventListener('submit', function (event) {
+    if (onlineSubmitting) { event.preventDefault(); return; }
+    if (!labFormEndpoint) { event.preventDefault(); message('dl-online-message', 'Online submission is not connected. You can still download your record.', true); return; }
+    if (!previewWasShown) { event.preventDefault(); message('dl-online-message', 'Review what will be sent before submitting.', true); $('dl-preview-submission').focus(); return; }
+    if (!$('dl-online-consent').checked) { event.preventDefault(); message('dl-online-message', 'Please confirm that you wish to share this record.', true); $('dl-online-consent').focus(); return; }
+    if (wasSubmissionAttempted() && !window.confirm('A submission was already attempted for this session. Check Formspree first to avoid sending a duplicate. Submit again?')) {
+      event.preventDefault(); return;
+    }
+    // Guard against changes to answers or notes after the learner reviewed the record.
+    const currentData = sendFields();
+    if (!reviewedRecord) {
+      event.preventDefault();
+      message('dl-online-message', 'Please review your learning record first.', true);
+      return;
+    }
+    currentData.recorded_at = reviewedRecord.recorded_at;
+    if (JSON.stringify(currentData) !== JSON.stringify(reviewedRecord)) {
+      event.preventDefault();
+      previewWasShown = false;
+      reviewedRecord = null;
+      $('dl-online-consent').checked = false;
+      $('dl-record-preview').hidden = true;
+      message('dl-online-message', 'Your learning record changed after the preview. Review the latest version before submitting.', true);
+      return;
+    }
+    populateOnlineFields(reviewedRecord);
+    onlineForm.action = labFormEndpoint;
+    onlineForm.method = 'post';
+    persist();
+    markSubmissionAttempted();
+    onlineSubmitting = true;
+    onlineButton.disabled = true;
+    message('dl-online-message', 'Opening Formspree. Only its confirmation page can verify whether your record was received.');
+    // Native POST navigates to Formspree, where confirmation / verification occurs.
+  });
+  window.addEventListener('pageshow', function () {
+    onlineSubmitting = false;
+    onlineButton.disabled = !labFormEndpoint;
+    if (wasSubmissionAttempted()) {
+      message('dl-online-message', 'A submission was attempted for this session. If Formspree confirmed it, you do not need to submit again.');
+    }
+  });
+  if (labFormEndpoint) {
+    onlineForm.action = labFormEndpoint;
+    onlineButton.disabled = false;
+    $('dl-online-hint').textContent = 'Sent only after you review and consent; Formspree handles confirmation.';
+  } else {
+    $('dl-online-hint').textContent = 'Not connected. Download remains available.';
+  }
+
   $('dl-download-text').addEventListener('click', function () { downloadRecord('text'); });
   $('dl-download-csv').addEventListener('click', function () { downloadRecord('csv'); });
   $('dl-reset-session').addEventListener('click', function () {
